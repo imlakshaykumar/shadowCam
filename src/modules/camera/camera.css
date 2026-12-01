@@ -1,0 +1,130 @@
+.camera-status[data-status='live'] {
+  color: #b7dfc3;
+}
+
+.camera-status[data-status='live'] > span {
+  background: #92c6a2;
+}
+
+.camera-status[data-status='starting'] > span {
+  background: #ffbe7a;
+}
+
+.preview-card {
+  overflow: hidden;
+}
+
+.preview-header, .control-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.preview-header {
+  min-height: 54px;
+  padding-inline: 19px;
+  border-bottom: 1px solid var(--border);
+}
+
+.aspect-label {
+  color: var(--muted);
+  font: 0.75rem ui-monospace, monospace;
+}
+
+.preview {
+  position: relative;
+  isolation: isolate;
+  container-type: inline-size;
+  overflow: hidden;
+  aspect-ratio: 16 / 9;
+  background: #141116;
+}
+
+.preview > video, .preview-empty {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.preview > video {
+  visibility: hidden;
+  object-fit: cover;
+}
+
+.preview[data-camera='live'] > video {
+  visibility: visible;
+}
+
+.preview-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 12px;
+  text-align: center;
+  background-image:
+    radial-gradient(ellipse at center, #29212b99, #141116 86%),
+    linear-gradient(#4a3c491f 1px, transparent 1px),
+    linear-gradient(90deg, #4a3c491f 1px, transparent 1px);
+  background-size: auto, 32px 32px, 32px 32px;
+  background-position: center;
+}
+
+.camera-emblem {
+  display: grid;
+  place-items: center;
+  width: clamp(42px, 10cqw, 68px);
+  aspect-ratio: 1;
+  margin-bottom: clamp(8px, 2.5cqw, 18px);
+  border: 1px solid #4d3c4d;
+  border-radius: 20%;
+  background: #302630;
+  color: #ffaf9f;
+}
+
+.camera-icon {
+  position: relative;
+  width: 23px;
+  height: 17px;
+  margin-right: 8px;
+  border: 2px solid;
+  border-radius: 4px;
+}
+
+.camera-icon::after {
+  position: absolute;
+  top: 0;
+  left: calc(100% + 3px);
+  width: 8px;
+  height: 13px;
+  content: '';
+  background: currentColor;
+  clip-path: polygon(0 28%, 100% 0, 100% 100%, 0 72%);
+}
+
+.preview-empty p {
+  font-size: clamp(0.95rem, 3cqw, 1.3rem);
+  font-weight: 680;
+}
+
+.preview-empty > span:last-child {
+  margin-top: 6px;
+  color: var(--muted);
+  font-size: clamp(0.78rem, 2.6cqw, 0.88rem);
+}
+
+.camera-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 17px;
+}
+
+.camera-error {
+  margin-top: 13px;
+  color: #ffb2a2;
+  font-size: 0.82rem;
+  line-height: 1.5;
+}

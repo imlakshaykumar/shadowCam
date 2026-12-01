@@ -1,0 +1,113 @@
+.effect-description {
+  margin: 8px 0 16px;
+  color: var(--muted);
+  font-size: 0.85rem;
+  line-height: 1.5;
+}
+
+.button-effect {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  padding-inline: 12px;
+}
+
+kbd {
+  padding: 3px 6px;
+  border: 1px solid currentColor;
+  border-radius: 5px;
+  font: 0.69rem ui-monospace, monospace;
+}
+
+.log-scene, .smoke {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.log-scene {
+  background: radial-gradient(ellipse at 50% 40%, #52634b 6%, #293c32 58%, #182724);
+}
+
+.log-shadow {
+  position: absolute;
+  inset: 59% 16% 14% 18%;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, #0c1613b3 2%, #11221b00 69%);
+  transform: rotate(-9deg);
+}
+
+.log {
+  position: absolute;
+  inset: 33% 22% 34%;
+  transform: rotate(-14deg);
+}
+
+.log-bark {
+  position: absolute;
+  inset: 0 0 0 13%;
+  border-radius: 28% 24% 20% 25% / 55% 49% 51% 45%;
+  background:
+    linear-gradient(#f7b3746b, transparent 45%, #32181192),
+    repeating-linear-gradient(1deg, #854420 0 5%, #a05a32 5% 14%, #642f1b 14% 17%, #9b572b 17% 21%);
+  box-shadow: inset 0 0 0 2px #46231869;
+}
+
+.log-end {
+  position: absolute;
+  inset: -2% auto -2% 0;
+  width: 34%;
+  border: clamp(3px, 0.9cqw, 8px) solid #713d26;
+  border-radius: 50%;
+  background:
+    linear-gradient(160deg, #ffe1a25e, transparent 60%, #85351945),
+    repeating-radial-gradient(ellipse at 48% 52%, #dd9655 0 10%, #aa6037 11% 13%, #f0b774 14% 22%);
+  box-shadow: inset 0 0 0 2px #f5c682, 2px 1px 3px #452516;
+}
+
+.smoke {
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 7% 72%, #efe8e6 0 13%, transparent 27%),
+    radial-gradient(ellipse at 28% 27%, #eee8ec 0 15%, transparent 30%),
+    radial-gradient(ellipse at 42% 75%, #faf6f5 0 16%, transparent 33%),
+    radial-gradient(ellipse at 78% 27%, #f8edf0 0 18%, transparent 36%),
+    radial-gradient(ellipse at 95% 76%, #e3dde5 0 15%, transparent 34%),
+    #d4cbd6;
+}
+
+.smoke[data-phase='smoke'] {
+  animation: smoke-cover 180ms ease-out both;
+}
+
+.smoke[data-phase='log'] {
+  animation: smoke-clear 360ms ease-out both;
+}
+
+@keyframes smoke-cover {
+  from { opacity: 0; transform: scale(0.22); border-radius: 50%; }
+  to { opacity: 1; transform: scale(1); border-radius: 0; }
+}
+
+@keyframes smoke-clear {
+  from { opacity: 1; }
+  to { opacity: 0; transform: scale(1.24); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .smoke[data-phase='smoke'] { animation-name: smoke-fade-in; }
+  .smoke[data-phase='log'] { animation-name: smoke-fade-out; }
+
+  @keyframes smoke-fade-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  @keyframes smoke-fade-out {
+    from { opacity: 1; }
+    to { opacity: 0; }
+  }
+}

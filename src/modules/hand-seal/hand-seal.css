@@ -1,0 +1,39 @@
+.seal-control {
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+  font-size: 0.85rem;
+}
+
+.seal-toggle {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 28px;
+  font-weight: 680;
+  cursor: pointer;
+}
+
+.seal-toggle input {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  accent-color: var(--accent);
+}
+
+.seal-instructions, .seal-status {
+  margin-top: 8px;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.seal-status {
+  color: #ffb2a2;
+}
+
+.seal-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
